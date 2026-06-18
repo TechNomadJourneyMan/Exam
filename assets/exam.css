@@ -1,0 +1,110 @@
+/* ============================================================
+   ExamPrep — компоненты экзаменационного тренажёра (карточки)
+   Подключается вместе с theme.css
+   ============================================================ */
+
+/* ---------- Hero ---------- */
+.hero{text-align:center;padding:var(--space-10) 0 var(--space-8);display:flex;flex-direction:column;align-items:center;gap:var(--space-4)}
+.hero-badge{display:inline-flex;align-items:center;gap:var(--space-2);font-size:var(--text-xs);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--primary);background:var(--primary-hl);padding:var(--space-1) var(--space-3);border-radius:var(--radius-full)}
+.hero h1{font-family:var(--font-display);font-size:var(--text-2xl);font-weight:700;line-height:1.15;color:var(--text);max-width:20ch;text-wrap:balance}
+.hero p{font-size:var(--text-base);color:var(--text-muted);max-width:56ch}
+.stats-row{display:flex;gap:var(--space-8);flex-wrap:wrap;justify-content:center;margin-top:var(--space-2)}
+.stat{display:flex;flex-direction:column;align-items:center;gap:2px}
+.stat-n{font-family:var(--font-display);font-size:var(--text-xl);font-weight:700;color:var(--primary)}
+.stat-l{font-size:var(--text-xs);color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em}
+
+/* ---------- Вкладки ---------- */
+.tabs{display:flex;gap:var(--space-1);background:var(--surface);padding:var(--space-1);border-radius:var(--radius-lg);border:1px solid var(--border);margin-bottom:var(--space-8);flex-wrap:wrap}
+.tab-btn{flex:1;min-width:120px;padding:var(--space-2) var(--space-4);border-radius:var(--radius-md);font-size:var(--text-sm);font-weight:500;color:var(--text-muted);text-align:center}
+.tab-btn:hover{color:var(--text);background:var(--surface-offset)}
+.tab-btn.active{background:var(--primary);color:var(--text-inverse);box-shadow:var(--shadow-sm)}
+
+/* ---------- Панель инструментов ---------- */
+.toolbar{display:flex;gap:var(--space-3);align-items:center;flex-wrap:wrap;margin-bottom:var(--space-6)}
+.search-wrap{flex:1;min-width:220px;position:relative}
+.search-wrap svg{position:absolute;left:var(--space-3);top:50%;transform:translateY(-50%);color:var(--text-muted);pointer-events:none}
+.search-input{width:100%;padding:var(--space-2) var(--space-3) var(--space-2) calc(var(--space-3)*3.3);font-size:var(--text-sm);border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);color:var(--text)}
+.search-input:focus{outline:2px solid var(--primary);outline-offset:2px;border-color:var(--primary)}
+.search-input::placeholder{color:var(--text-faint)}
+.filter-select{padding:var(--space-2) var(--space-3);font-size:var(--text-sm);border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);color:var(--text);cursor:pointer}
+.count-badge{font-size:var(--text-xs);color:var(--text-muted);white-space:nowrap}
+
+/* ---------- Сетка карточек ---------- */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:var(--space-5)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);overflow:visible;cursor:pointer}
+.card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.card:active{transform:translateY(0)}
+.card-inner{perspective:1200px}
+.card-flipper{transition:transform 0.55s cubic-bezier(0.16,1,0.3,1);transform-style:preserve-3d;position:relative;min-height:210px}
+.card.flipped .card-flipper{transform:rotateY(180deg)}
+.card-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:var(--space-5);display:flex;flex-direction:column;min-height:210px;border-radius:var(--radius-xl)}
+.card-back{transform:rotateY(180deg);background:var(--surface-2)}
+.card-meta{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);margin-bottom:var(--space-3)}
+.card-num{font-size:var(--text-xs);font-weight:700;color:var(--primary);background:var(--primary-hl);padding:2px var(--space-2);border-radius:var(--radius-full);white-space:nowrap}
+.card-tag{font-size:var(--text-xs);font-weight:600;padding:2px var(--space-2);border-radius:var(--radius-full)}
+.card-question{font-size:var(--text-sm);font-weight:500;color:var(--text);line-height:1.5;flex:1;display:flex;align-items:center}
+.card-hint{font-size:var(--text-xs);color:var(--text-muted);display:flex;align-items:center;gap:var(--space-1);margin-top:var(--space-3)}
+.card-answer{font-size:var(--text-sm);color:var(--text);line-height:1.6;flex:1;overflow-y:auto;max-height:250px}
+.card-answer-label{font-size:var(--text-xs);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--primary);margin-bottom:var(--space-2)}
+.card.practical .card-num{background:color-mix(in oklab,var(--accent) 15%,var(--bg));color:var(--accent)}
+
+/* ---------- Прогресс / Тест ---------- */
+.progress-bar-wrap{background:var(--surface-offset);border-radius:var(--radius-full);height:6px;margin-bottom:var(--space-6);overflow:hidden}
+.progress-bar{height:100%;background:var(--primary);border-radius:var(--radius-full);transition:width 0.4s cubic-bezier(0.16,1,0.3,1)}
+.progress-label{display:flex;justify-content:space-between;font-size:var(--text-xs);color:var(--text-muted);margin-bottom:var(--space-2)}
+.quiz-section{display:flex;flex-direction:column;gap:var(--space-6);align-items:center}
+.quiz-card-wrap{width:100%;max-width:680px}
+.quiz-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-md);overflow:visible;min-height:260px;cursor:pointer}
+.quiz-card-inner{perspective:1400px}
+.quiz-flipper{transition:transform 0.55s cubic-bezier(0.16,1,0.3,1);transform-style:preserve-3d;position:relative;min-height:260px}
+.quiz-card.flipped .quiz-flipper{transform:rotateY(180deg)}
+.quiz-face{backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:var(--space-8);display:flex;flex-direction:column;min-height:260px;border-radius:var(--radius-xl);width:100%}
+.quiz-face.back{transform:rotateY(180deg);background:var(--surface-2);position:absolute;top:0;left:0;right:0;min-height:260px}
+.quiz-q{font-family:var(--font-display);font-size:var(--text-lg);font-weight:400;color:var(--text);line-height:1.45;flex:1;display:flex;align-items:center}
+.quiz-hint{font-size:var(--text-xs);color:var(--text-muted);margin-top:var(--space-4);display:flex;align-items:center;gap:var(--space-1)}
+.quiz-counter{font-size:var(--text-xs);font-weight:700;color:var(--text-muted);margin-bottom:var(--space-4);text-transform:uppercase;letter-spacing:0.06em}
+.quiz-a-label{font-size:var(--text-xs);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--primary);margin-bottom:var(--space-3)}
+.quiz-answer{font-size:var(--text-base);color:var(--text);line-height:1.6;flex:1;overflow-y:auto}
+.quiz-controls{display:flex;gap:var(--space-3);flex-wrap:wrap;justify-content:center}
+
+.score-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);padding:var(--space-10);text-align:center;box-shadow:var(--shadow-lg);max-width:480px;width:100%}
+.score-emoji{font-size:4rem;margin-bottom:var(--space-4)}
+.score-title{font-family:var(--font-display);font-size:var(--text-xl);font-weight:700;color:var(--text);margin-bottom:var(--space-2)}
+.score-sub{font-size:var(--text-base);color:var(--text-muted);margin-bottom:var(--space-6)}
+.score-nums{display:flex;gap:var(--space-6);justify-content:center;margin-bottom:var(--space-8)}
+.score-item{display:flex;flex-direction:column;align-items:center;gap:var(--space-1)}
+.score-item-n{font-family:var(--font-display);font-size:var(--text-xl);font-weight:700}
+.score-item-l{font-size:var(--text-xs);color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em}
+.knew{color:var(--success)}.unknown{color:var(--error)}
+
+.section-header{display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-5)}
+.section-header h2{font-family:var(--font-display);font-size:var(--text-xl);font-weight:700;color:var(--text)}
+
+.empty{display:flex;flex-direction:column;align-items:center;padding:var(--space-16);color:var(--text-muted);text-align:center;gap:var(--space-3)}
+.empty-icon{font-size:3rem}
+.empty h3{color:var(--text);font-size:var(--text-lg)}
+
+.toast{position:fixed;bottom:var(--space-6);right:var(--space-6);background:var(--text);color:var(--text-inverse);padding:var(--space-3) var(--space-5);border-radius:var(--radius-lg);font-size:var(--text-sm);font-weight:500;box-shadow:var(--shadow-lg);transform:translateY(120%);opacity:0;transition:all 0.3s cubic-bezier(0.16,1,0.3,1);z-index:999;max-width:300px}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ---------- Цвета тем (8 акцентов, c1..c8) ---------- */
+.tag-c1{background:#e8f4f5;color:#01696f}.tag-c2{background:#f0ecfa;color:#7a39bb}
+.tag-c3{background:#fdf0e8;color:#c55700}.tag-c4{background:#edf7e8;color:#3c6e1f}
+.tag-c5{background:#fce8ee;color:#a13544}.tag-c6{background:#e8f0fc;color:#006494}
+.tag-c7{background:#fce8f5;color:#a12c7b}.tag-c8{background:#fdf5e8;color:#b58200}
+[data-theme="dark"] .tag-c1{background:#1a2e30;color:#69b6c0}
+[data-theme="dark"] .tag-c2{background:#2a1f3a;color:#b388e6}
+[data-theme="dark"] .tag-c3{background:#2e2010;color:#fdab43}
+[data-theme="dark"] .tag-c4{background:#1a2e10;color:#84c45a}
+[data-theme="dark"] .tag-c5{background:#2e1018;color:#dd6974}
+[data-theme="dark"] .tag-c6{background:#0e1e30;color:#5591c7}
+[data-theme="dark"] .tag-c7{background:#2e102a;color:#d163a7}
+[data-theme="dark"] .tag-c8{background:#2e2400;color:#e8af34}
+
+@media(max-width:600px){
+  .hero h1{font-size:var(--text-xl)}
+  .tabs{flex-direction:column}
+  .tab-btn{min-width:unset}
+  .quiz-face{padding:var(--space-5)}
+  .stats-row{gap:var(--space-5)}
+}

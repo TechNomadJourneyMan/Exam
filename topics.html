@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Темы — ExamPrep</title>
+<meta name="description" content="Ключевые темы для подготовки к экзаменам по маркетингу и digital-маркетингу.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Playfair+Display:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/theme.css">
+<style>
+.topics-hero{padding:var(--space-12) 0 var(--space-8);text-align:center;display:flex;flex-direction:column;align-items:center;gap:var(--space-4)}
+.topics-hero .eyebrow{font-size:var(--text-xs);font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--primary);background:var(--primary-hl);padding:var(--space-1) var(--space-4);border-radius:var(--radius-full)}
+.topics-hero h1{font-family:var(--font-display);font-weight:900;font-size:var(--text-2xl);line-height:1.1;max-width:20ch;text-wrap:balance}
+.topics-hero p{color:var(--text-muted);max-width:54ch}
+
+.subj-block{margin-bottom:var(--space-16)}
+.subj-head{display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-6);flex-wrap:wrap}
+.subj-head h2{font-family:var(--font-display);font-size:var(--text-xl);font-weight:700}
+.subj-head .pill{background:var(--primary-hl);color:var(--primary)}
+.subj-head.amber .pill{background:color-mix(in oklab,var(--accent) 16%,var(--bg));color:var(--accent)}
+.subj-head .go{margin-left:auto;font-size:var(--text-sm);font-weight:600;color:var(--primary);text-decoration:none}
+.subj-head .go:hover{text-decoration:underline}
+
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:var(--space-5)}
+.topic{padding:var(--space-5);border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--surface);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:var(--space-2);transition:transform var(--transition),box-shadow var(--transition)}
+.topic:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.topic .tnum{font-family:var(--font-display);font-weight:700;font-size:var(--text-sm);color:var(--accent)}
+.topic h3{font-size:var(--text-base);font-weight:700;line-height:1.3}
+.topic p{font-size:var(--text-sm);color:var(--text-muted);line-height:1.55}
+.topic .tags{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:auto;padding-top:var(--space-2)}
+.topic .tags span{font-size:var(--text-xs);color:var(--text-muted);background:var(--surface-offset);padding:2px var(--space-2);border-radius:var(--radius-full)}
+.note{margin-top:var(--space-6);padding:var(--space-5);border:1px dashed var(--border);border-radius:var(--radius-lg);background:var(--surface-2);color:var(--text-muted);font-size:var(--text-sm)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div class="header-inner">
+      <a class="logo" href="index.html">
+        <svg class="logo-mark" viewBox="0 0 36 36" fill="none" aria-label="ExamPrep">
+          <rect width="36" height="36" rx="9" fill="var(--primary)"/>
+          <path d="M10 24 L18 10 L26 24" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M13.5 19 H22.5" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <div class="logo-text">ExamPrep</div>
+          <div class="logo-sub">Темы для подготовки</div>
+        </div>
+      </a>
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="marketing.html">Маркетинг</a>
+        <a href="digital.html">Digital</a>
+        <a href="topics.html" class="active">Темы</a>
+      </nav>
+      <div class="header-right">
+        <button class="theme-toggle" data-theme-toggle aria-label="Переключить тему"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="topics-hero fade-in">
+      <span class="eyebrow">📑 Темы</span>
+      <h1>Ключевые темы для подготовки</h1>
+      <p>Краткая карта тем по двум предметам. Каждая тема подробно раскрыта в карточках соответствующего тренажёра — нажмите «Открыть тренажёр».</p>
+    </section>
+
+    <!-- МАРКЕТИНГ -->
+    <section class="subj-block fade-in delay-1">
+      <div class="subj-head">
+        <h2>Маркетинг</h2>
+        <span class="pill">8 тем</span>
+        <a class="go" href="marketing.html">Открыть тренажёр →</a>
+      </div>
+      <div class="topic-grid">
+        <div class="topic"><span class="tnum">01</span><h3>Основы маркетинга</h3><p>Нужда, потребность, спрос, обмен. Принципы и функции, виды маркетинга по состоянию спроса, процесс управления и комплекс 4P/7P.</p><div class="tags"><span>4P</span><span>спрос</span><span>функции</span></div></div>
+        <div class="topic"><span class="tnum">02</span><h3>Маркетинговые исследования</h3><p>Роль информации, первичные и вторичные данные, методы сбора. Маркетинговая среда, SWOT- и PEST-анализ, МИС.</p><div class="tags"><span>SWOT</span><span>PEST</span><span>анкеты</span></div></div>
+        <div class="topic"><span class="tnum">03</span><h3>Сегментация и позиционирование</h3><p>Принципы сегментирования, выбор целевых сегментов, стратегии охвата рынка, карта позиционирования, поведение потребителей.</p><div class="tags"><span>STP</span><span>сегменты</span><span>B2B/B2C</span></div></div>
+        <div class="topic"><span class="tnum">04</span><h3>Товарная политика</h3><p>Уровни товара, классификация, ассортимент и номенклатура, матрица БКГ, ЖЦТ, бренд и упаковка, маркетинг услуг (4i, 7P).</p><div class="tags"><span>БКГ</span><span>ЖЦТ</span><span>бренд</span></div></div>
+        <div class="topic"><span class="tnum">05</span><h3>Ценообразование</h3><p>Виды цен, этапы и факторы ценообразования, методы. Стратегии для новых товаров: «снятие сливок» и «проникновение».</p><div class="tags"><span>цены</span><span>методы</span><span>стратегии</span></div></div>
+        <div class="topic"><span class="tnum">06</span><h3>Сбыт и распределение</h3><p>Каналы распределения и их уровни, оптовая и розничная торговля, сетевой маркетинг (MLM), перспективы интернет-продаж.</p><div class="tags"><span>каналы</span><span>опт/розница</span><span>e-commerce</span></div></div>
+        <div class="topic"><span class="tnum">07</span><h3>Маркетинговые коммуникации</h3><p>Комплекс продвижения (IMC), процесс коммуникации, реклама и её виды, PR, стимулирование сбыта, прямой маркетинг.</p><div class="tags"><span>IMC</span><span>реклама</span><span>PR</span></div></div>
+        <div class="topic"><span class="tnum">08</span><h3>Стратегия и контроль</h3><p>Стратегическое планирование, матрица Ансоффа, стратегии роста, маркетинговый контроль и ревизия, международный и социально-этичный маркетинг.</p><div class="tags"><span>Ансофф</span><span>ревизия</span><span>ESG</span></div></div>
+      </div>
+      <div class="note">📂 Исходные материалы курса (лекции, ЖЦТ, матрица БКГ, маркетинг услуг, отчёты по фокус-группе) разобраны и собраны в карточках тренажёра.</div>
+    </section>
+
+    <!-- DIGITAL -->
+    <section class="subj-block fade-in delay-2">
+      <div class="subj-head amber">
+        <h2>Digital-маркетинг</h2>
+        <span class="pill">8 блоков</span>
+        <a class="go" href="digital.html">Открыть тренажёр →</a>
+      </div>
+      <div class="topic-grid">
+        <div class="topic"><span class="tnum">01</span><h3>Основы digital</h3><p>Понятия и тренды, 4P в цифровой среде, исследование рынка и ЦА, лидогенерация, TAM/SAM/SOM, концепции inbound и performance.</p><div class="tags"><span>тренды</span><span>ЦА</span><span>лиды</span></div></div>
+        <div class="topic"><span class="tnum">02</span><h3>Стратегия</h3><p>Создание digital-стратегии, SMART-цели, фреймворки SOSTAC и RACE, TOV и позиционирование, оффер, продуктовая матрица, воронка продаж.</p><div class="tags"><span>SOSTAC</span><span>оффер</span><span>воронка</span></div></div>
+        <div class="topic"><span class="tnum">03</span><h3>Контент</h3><p>Креативы, виды и качество контента (E-E-A-T), контент-стратегия и план, развлекательный и информативный контент, оформление площадок.</p><div class="tags"><span>E-E-A-T</span><span>контент-план</span><span>UGC</span></div></div>
+        <div class="topic"><span class="tnum">04</span><h3>SEO / SEM</h3><p>Поисковая оптимизация и ключевые слова, on-page и off-page SEO, семантическое ядро, оптимизация текста, основные понятия SEM.</p><div class="tags"><span>SEO</span><span>ядро</span><span>SERP</span></div></div>
+        <div class="topic"><span class="tnum">05</span><h3>Реклама</h3><p>PPC и контекст, таргет, виды рекламы (ATL/BTL/TTL), кампании в соцсетях и Telegram, реклама у блогеров, управление в Google и Яндекс.</p><div class="tags"><span>PPC</span><span>таргет</span><span>контекст</span></div></div>
+        <div class="topic"><span class="tnum">06</span><h3>Аналитика</h3><p>Веб-аналитика (GA4, Яндекс.Метрика), KPI и метрики, расчёт ROI, CPA, CPC/CPM, A/B-тесты, UTM, источники трафика, отчётность.</p><div class="tags"><span>ROI</span><span>GA4</span><span>UTM</span></div></div>
+        <div class="topic"><span class="tnum">07</span><h3>Управление</h3><p>Автоматизация (CRM, чат-боты), QA и структура сайта, конструкторы и e-commerce, диаграмма Ганта, риски, аутсорс и поиск исполнителей.</p><div class="tags"><span>CRM</span><span>Ганта</span><span>риски</span></div></div>
+        <div class="topic"><span class="tnum">08</span><h3>Технологии и ИИ</h3><p>Влияние новых технологий (Big Data, AR/VR, голосовой поиск) и искусственного интеллекта на digital-маркетинг и персонализацию.</p><div class="tags"><span>ИИ</span><span>Big Data</span><span>AR/VR</span></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© <span id="year"></span> ExamPrep · Учебный тренажёр</span>
+      <span><a href="marketing.html">Маркетинг</a> · <a href="digital.html">Digital</a></span>
+    </div>
+  </footer>
+</div>
+<script src="assets/theme.js"></script>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

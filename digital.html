@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital-маркетинг — Экзаменационные карточки · ExamPrep</title>
+<meta name="description" content="Экзаменационные карточки по digital-маркетингу: 80 вопросов по SEO, рекламе, аналитике, контенту и ИИ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Playfair+Display:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/exam.css">
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div class="header-inner">
+      <a class="logo" href="index.html">
+        <svg class="logo-mark" viewBox="0 0 36 36" fill="none" aria-label="ExamPrep">
+          <rect width="36" height="36" rx="9" fill="var(--primary)"/>
+          <path d="M10 24 L18 10 L26 24" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M13.5 19 H22.5" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <div class="logo-text">ExamPrep</div>
+          <div class="logo-sub">Digital-маркетинг · 2 курс</div>
+        </div>
+      </a>
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="marketing.html">Маркетинг</a>
+        <a href="digital.html" class="active">Digital</a>
+        <a href="topics.html">Темы</a>
+      </nav>
+      <div class="header-right">
+        <button class="theme-toggle" data-theme-toggle aria-label="Переключить тему"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="hero fade-in">
+      <div class="hero-badge">⭐ Подготовка к экзамену по digital</div>
+      <h1>Экзаменационные карточки по Digital-маркетингу</h1>
+      <p>80 вопросов по 8 тематическим блокам: SEO/SEM, реклама, контент, аналитика, управление и ИИ. Нажмите на карточку, чтобы увидеть ответ.</p>
+      <div class="stats-row"><div class="stat"><span class="stat-n">80</span><span class="stat-l">Вопросов</span></div><div class="stat"><span class="stat-n">8</span><span class="stat-l">Блоков</span></div><div class="stat"><span class="stat-n">SEO·SMM·PPC</span><span class="stat-l">+ аналитика и ИИ</span></div></div>
+    </section>
+
+    <div class="tabs fade-in delay-1">
+      <button class="tab-btn active" data-action="mode-browse" id="tab-browse">📚 Все карточки</button>
+      <button class="tab-btn" data-action="mode-quiz" id="tab-quiz">🎯 Режим теста</button>
+      
+    </div>
+
+    <!-- ОБЗОР -->
+    <div id="browse-section">
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input class="search-input" type="text" placeholder="Поиск по вопросам..." id="search-input">
+        </div>
+        <select class="filter-select" id="category-filter">
+          <option value="">Все темы</option>
+        </select>
+        <span class="count-badge" id="count-badge"></span>
+      </div>
+      <div class="section-header" id="theory-header">
+        <h2>Вопросы к экзамену</h2>
+        <span class="pill pill-theory" id="theory-count-badge"></span>
+      </div>
+      <div class="cards-grid" id="theory-grid"></div>
+      
+      <div class="empty" id="empty-state" style="display:none">
+        <div class="empty-icon">🔍</div>
+        <h3>Ничего не найдено</h3>
+        <p>Попробуйте изменить запрос или выбрать другую тему</p>
+      </div>
+    </div>
+
+    <!-- ТЕСТ -->
+    <div id="quiz-section" style="display:none">
+      <div class="quiz-section" id="quiz-game">
+        <div class="quiz-card-wrap">
+          <div class="progress-label">
+            <span id="quiz-progress-label">Вопрос 1</span>
+            <span id="quiz-score-label">✓ 0 · ✗ 0</span>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar" id="quiz-progress-bar" style="width:0%"></div></div>
+          <div class="quiz-card" id="quiz-card">
+            <div class="quiz-card-inner">
+              <div class="quiz-flipper" id="quiz-flipper">
+                <div class="quiz-face front">
+                  <div class="quiz-counter" id="quiz-type-label">Вопрос</div>
+                  <div class="quiz-q" id="quiz-question">Загрузка...</div>
+                  <div class="quiz-hint">💡 Нажмите, чтобы увидеть ответ</div>
+                </div>
+                <div class="quiz-face back">
+                  <div class="quiz-a-label">Ответ</div>
+                  <div class="quiz-answer" id="quiz-answer">...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="quiz-controls" id="quiz-controls-before">
+          <button class="btn btn-ghost" data-action="shuffle">🔀 Перемешать</button>
+          <button class="btn btn-ghost" data-action="prev">←</button>
+          <button class="btn btn-primary" data-action="flip">Показать ответ</button>
+          <button class="btn btn-ghost" data-action="next">→</button>
+        </div>
+        <div class="quiz-controls" id="quiz-controls-after" style="display:none">
+          <button class="btn btn-success" data-action="know">✓ Знаю</button>
+          <button class="btn btn-danger" data-action="dont-know">✗ Не знаю</button>
+        </div>
+      </div>
+      <div class="quiz-section" id="quiz-score-section" style="display:none">
+        <div class="score-card fade-in">
+          <div class="score-emoji" id="score-emoji">🎉</div>
+          <div class="score-title" id="score-title">Отлично!</div>
+          <div class="score-sub" id="score-sub">Тест завершён</div>
+          <div class="score-nums">
+            <div class="score-item"><span class="score-item-n knew" id="score-knew">0</span><span class="score-item-l">Знаю</span></div>
+            <div class="score-item"><span class="score-item-n unknown" id="score-unknown">0</span><span class="score-item-l">Не знаю</span></div>
+            <div class="score-item"><span class="score-item-n" id="score-pct" style="color:var(--primary)">0%</span><span class="score-item-l">Результат</span></div>
+          </div>
+          <div style="display:flex;gap:var(--space-3);flex-wrap:wrap;justify-content:center">
+            <button class="btn btn-primary" data-action="restart">🔁 Начать заново</button>
+            <button class="btn btn-ghost" data-action="only-unknown">🎯 Только незнакомые</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© <span id="year"></span> ExamPrep · Учебный тренажёр</span>
+      <span><a href="index.html">Главная</a> · <a href="topics.html">Темы</a></span>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+window.EXAM_DATA = {
+  categories: [
+  {id:'fundamentals', label:'Основы', color:'teal', icon:'book-open'},
+  {id:'strategy', label:'Стратегия', color:'blue', icon:'target'},
+  {id:'content', label:'Контент', color:'purple', icon:'pen-tool'},
+  {id:'seo', label:'SEO/SEM', color:'green', icon:'search'},
+  {id:'ads', label:'Реклама', color:'orange', icon:'megaphone'},
+  {id:'analytics', label:'Аналитика', color:'gold', icon:'bar-chart-2'},
+  {id:'management', label:'Управление', color:'red', icon:'settings'},
+  {id:'ai', label:'Технологии/ИИ', color:'pink', icon:'cpu'},
+],
+  theory: [
+  // 1-10 FUNDAMENTALS
+  {id:1,cat:'fundamentals',q:'Digital-маркетинг: тенденции и влияние маркетинга на общество',a:'<strong>Digital-маркетинг</strong> — продвижение товаров/услуг через цифровые каналы. <strong>Тренды 2024–2025:</strong> персонализация с ИИ, short-video (Reels/TikTok), голосовой поиск, AR/VR, маркетинг данных (data-driven). <strong>Влияние на общество:</strong> формирует потребительское поведение, ускоряет распространение информации, создаёт информационные пузыри, влияет на культуру и ценности.'},
+  {id:2,cat:'fundamentals',q:'Закон и этика цифрового маркетинга',a:'<strong>Законы:</strong> GDPR (защита персональных данных ЕС), закон о рекламе РК (маркировка рекламы), закон о защите прав потребителей, антиспам-законы. <strong>Этика:</strong> прозрачность, честность, уважение приватности, запрет манипуляций, ответственность за контент. Нарушения: штрафы, блокировки, репутационные потери.'},
+  {id:3,cat:'fundamentals',q:'Основы маркетинга в цифровой среде',a:'<strong>4P в digital:</strong> Product (цифровой продукт), Price (динамическое ценообразование), Place (онлайн-каналы), Promotion (digital-каналы). <strong>Ключевые понятия:</strong> трафик, конверсия, воронка продаж, лид, CPA, ROI, LTV. Digital отличается измеримостью, интерактивностью, таргетингом и скоростью.'},
+  {id:4,cat:'fundamentals',q:'Виды и инструменты маркетинговых исследований',a:'<strong>Виды:</strong> количественные (опросы, статистика), качественные (интервью, фокус-группы), кабинетные (анализ готовых данных). <strong>Инструменты:</strong> Google Forms, SurveyMonkey, Яндекс.Взгляд — опросы; SimilarWeb, SEMrush — анализ трафика; Wordstat, Google Trends — спрос. Цель — понять рынок и ЦА.'},
+  {id:5,cat:'fundamentals',q:'Исследование целевой аудитории',a:'<strong>ЦА</strong> — группа людей, которым адресован продукт. <strong>Методы изучения:</strong> опросы, интервью, анализ соцсетей, сегментация. <strong>Параметры:</strong> демография (возраст, пол, геолокация), психография (ценности, интересы, боли), поведение (частота покупок, лояльность). Инструменты: Facebook Audience Insights, VK Analytics, Яндекс.Метрика.'},
+  {id:6,cat:'fundamentals',q:'Лидогенерация. Каналы привлечения',a:'<strong>Лид</strong> — потенциальный клиент, проявивший интерес. <strong>Каналы лидогенерации:</strong> SEO, контекстная реклама (Google Ads, Яндекс.Директ), таргетированная реклама (Instagram, VK), email-маркетинг, контент-маркетинг, вебинары, блогеры, мессенджеры. <strong>Инструменты захвата:</strong> лид-формы, лендинги, CRM-системы.'},
+  {id:7,cat:'fundamentals',q:'Инструменты исследования рынка для расчета достижимой ЦА',a:'<strong>TAM/SAM/SOM</strong> — модель расчёта рынка. Инструменты: <strong>SimilarWeb</strong> — анализ трафика конкурентов; <strong>SEMrush/Ahrefs</strong> — SEO-данные и объём поиска; <strong>Wordstat</strong> — частотность запросов; <strong>Facebook/Instagram Ads Manager</strong> — охват ЦА по параметрам; статистические данные Росстата/КазСтат.'},
+  {id:8,cat:'strategy',q:'Создание цифровой маркетинговой стратегии',a:'<strong>Этапы:</strong> 1) Анализ рынка и конкурентов (SWOT, PESTEL); 2) Определение ЦА; 3) Постановка SMART-целей; 4) Выбор каналов (SEO, SMM, PPC, email); 5) Бюджетирование; 6) KPI и метрики; 7) Контент-план; 8) Запуск и оптимизация. Стратегия — это дорожная карта от цели к результату.'},
+  {id:9,cat:'management',q:'Инструменты автоматизации и оптимизации процессов',a:'<strong>CRM:</strong> Bitrix24, AmoCRM — управление клиентами. <strong>Email-автоматизация:</strong> MailChimp, SendPulse, Unisender. <strong>Чат-боты:</strong> ManyChat, Botmother. <strong>Workflow-автоматизация:</strong> n8n, Zapier, Make (Integromat). <strong>Публикация в соцсетях:</strong> SMMplanner, Later. <strong>Реклама:</strong> автоматические стратегии Google Ads, Яндекс.Директ.'},
+  {id:10,cat:'strategy',q:'TOV. Позиционирование бренда',a:'<strong>TOV (Tone of Voice)</strong> — голос бренда, стиль общения с аудиторией (официальный/дружеский/экспертный/юмористический). <strong>Позиционирование</strong> — место в сознании потребителя. Модели: USP (уникальное торговое предложение), Jobs To Be Done, Brand Pyramid. Последовательность TOV = узнаваемость и доверие.'},
+  // 11-20
+  {id:11,cat:'strategy',q:'Оффер',a:'<strong>Оффер</strong> — конкретное коммерческое предложение с ценностью для клиента. Формула: <strong>Результат + Срок + Гарантия + Бонус</strong>. Пример: «Сайт под ключ за 7 дней с гарантией возврата денег + бесплатный SEO-аудит». Сильный оффер — главный элемент лендинга и рекламы. Отвечает на вопрос: «Почему именно у вас?»'},
+  {id:12,cat:'fundamentals',q:'Модели поведения ЦА: сегментация по степени вовлечённости',a:'<strong>Лестница Ханта:</strong> 1) Не осознают проблему; 2) Осознали проблему; 3) Ищут решение; 4) Сравнивают продукты; 5) Готовы купить. <strong>Сегментация по вовлечённости:</strong> холодная аудитория (Look-alike), тёплая (ретаргетинг), горячая (текущие клиенты). Разные сообщения для разных сегментов.'},
+  {id:13,cat:'content',q:'Креативы в digital-маркетинге',a:'<strong>Креатив</strong> — рекламное объявление (текст, изображение, видео, баннер). <strong>Составляющие:</strong> заголовок (Hook), основной текст (Body), CTA (призыв к действию). <strong>Форматы:</strong> статичный баннер, карусель, видео (Reels, Stories), анимация, UGC-контент. A/B тестирование — ключевой инструмент оптимизации креативов.'},
+  {id:14,cat:'strategy',q:'Товарная линейка в Digital',a:'<strong>Продуктовая матрица:</strong> лид-магнит (бесплатно) → трипвайр (дёшево) → основной продукт → максимайзер прибыли (дорогой апселл) → постоянная подписка (рекуррентный доход). Это путь клиента от первого касания до лояльного покупателя. Каждый уровень решает задачу повышения LTV.'},
+  {id:15,cat:'strategy',q:'Разработка эффективной маркетинговой стратегии',a:'<strong>Компоненты:</strong> анализ ситуации (SWOT), целевая аудитория, цели (SMART), позиционирование, каналы коммуникации, бюджет, контент-план, KPI, план оптимизации. <strong>Фреймворки:</strong> SOSTAC, RACE (Reach, Act, Convert, Engage), OKR. Стратегия без тактики — мечта, тактика без стратегии — суета.'},
+  {id:16,cat:'fundamentals',q:'Каналы привлечения клиентов',a:'<strong>Платные:</strong> контекстная реклама (Google, Яндекс), таргетированная реклама (Meta, VK, TikTok), блогеры, нативная реклама, медийная реклама. <strong>Бесплатные/органические:</strong> SEO, SMM, email-маркетинг, контент-маркетинг, вирусный контент, сарафанное радио (referral). Диверсификация каналов снижает риски.'},
+  {id:17,cat:'fundamentals',q:'Платные и бесплатные методы привлечения лидов',a:'<strong>Платные:</strong> PPC (оплата за клик), CPM (оплата за показы), CPA (оплата за действие), реклама у блогеров. <strong>Бесплатные:</strong> SEO-оптимизация, ведение блога/соцсетей, email-рассылки по своей базе, партнёрские программы, работа с отзывами, участие в сообществах. Оптимальная стратегия сочетает оба подхода.'},
+  {id:18,cat:'ads',q:'Продвижение в социальных сетях и мессенджерах',a:'<strong>SMM-площадки:</strong> Instagram/Facebook (Meta), ВКонтакте, TikTok, YouTube, Telegram, Pinterest. <strong>Форматы продвижения:</strong> органический контент, Stories, Reels, прямые эфиры, таргетированная реклама, коллаборации с блогерами. <strong>Мессенджеры:</strong> Telegram-каналы/боты, WhatsApp Business, Viber.'},
+  {id:19,cat:'content',q:'Качество контента. Основные понятия и классификация',a:'<strong>Виды контента по типу:</strong> текстовый, визуальный (фото/видео/инфографика), аудио (подкасты), интерактивный (тесты, квизы). <strong>По цели:</strong> обучающий, развлекательный, вовлекающий, продающий, репутационный. <strong>Критерии качества:</strong> экспертность (E-E-A-T), уникальность, польза, релевантность, читабельность.'},
+  {id:20,cat:'management',q:'QA-тестирование и структура сайта',a:'<strong>QA (Quality Assurance)</strong> — проверка качества сайта. <strong>Тестирование:</strong> функциональное (работа кнопок, форм), юзабилити (удобство использования), кросс-браузерное, адаптивность (мобайл). <strong>Структура сайта:</strong> главная → категории → карточки товаров → корзина → checkout. Sitemap, breadcrumbs, внутренняя перелинковка — важны для SEO.'},
+  // 21-30 SEO
+  {id:21,cat:'seo',q:'Поисковая оптимизация (SEO), ключевые слова',a:'<strong>SEO</strong> — оптимизация сайта для поисковых систем. <strong>Типы ключевых слов:</strong> высокочастотные (ВЧ), среднечастотные (СЧ), низкочастотные (НЧ); информационные, коммерческие, транзакционные. <strong>Инструменты:</strong> Яндекс.Wordstat, Google Keyword Planner, Ahrefs, SEMrush. Главное — соответствие намерению пользователя (Search Intent).'},
+  {id:22,cat:'seo',q:'Методы оптимизации веб-сайта для поисковых систем и ключевых слов',a:'<strong>On-page SEO:</strong> заголовки H1-H6, мета-теги (title, description), оптимизация изображений (alt-теги), внутренняя перелинковка, скорость загрузки (Core Web Vitals), мобильная адаптация. <strong>Off-page SEO:</strong> построение ссылочного профиля (link building), крауд-маркетинг, управление репутацией (ORM).'},
+  {id:23,cat:'management',q:'Эквайринг и оптимизация интернет-магазинов',a:'<strong>Эквайринг</strong> — приём платежей онлайн. Провайдеры: Stripe, Kaspi Pay, CloudPayments, ЮKassa. <strong>Оптимизация e-commerce:</strong> удобный checkout (минимум шагов), разные способы оплаты, SSL-сертификат, прозрачная доставка, отзывы, фото товаров, UX корзины. Конверсия магазина = трафик × CTR × CR.'},
+  {id:24,cat:'management',q:'Создание и настройка сайта при помощи конструктора',a:'<strong>Конструкторы:</strong> Tilda (лендинги), Wix, Shopify (интернет-магазины), WordPress (блоги/сайты), Webflow (сложные сайты). <strong>Шаги создания:</strong> выбор шаблона → настройка дизайна → добавление контента → SEO-настройки → подключение домена → публикация. Преимущество — скорость и доступность без кода.'},
+  {id:25,cat:'ads',q:'Оплата за клики и контекстная реклама',a:'<strong>PPC (Pay Per Click)</strong> — модель оплаты только за кликнувших пользователей. <strong>Контекстная реклама</strong> — показ объявлений в ответ на поисковый запрос. Платформы: Google Ads (RSA, DSA, Shopping), Яндекс.Директ. <strong>Ставки:</strong> ручные, автоматические (Target CPA, Target ROAS). CTR, CPC, Quality Score — ключевые показатели.'},
+  {id:26,cat:'ads',q:'Принципы рекламных кампаний',a:'<strong>Принципы:</strong> 1) Чёткая цель (охват/лиды/продажи); 2) Знание ЦА; 3) Сильный оффер; 4) Правильный канал; 5) Бюджет по результату; 6) Тестирование (A/B); 7) Аналитика и оптимизация. <strong>Жизненный цикл кампании:</strong> планирование → создание → запуск → мониторинг → оптимизация → отчётность.'},
+  {id:27,cat:'ads',q:'Социальный медиа маркетинг и управление сообществом',a:'<strong>SMM</strong> = контент + продвижение + коммуникация. <strong>Community Management:</strong> ответы на комментарии, модерация, работа с негативом, создание активности (опросы, конкурсы, прямые эфиры). <strong>Метрики:</strong> охват, вовлечённость (ER), подписчики, клики. Главная цель — выстроить лояльное сообщество вокруг бренда.'},
+  {id:28,cat:'ads',q:'Принципы платных рекламных кампаний и контекстной рекламы',a:'<strong>Структура аккаунта:</strong> Кампания → Группа объявлений → Объявление. <strong>Принципы:</strong> релевантность объявления запросу, соответствие лендинга объявлению, Quality Score (Google), минус-слова, геотаргетинг, расписание показа. <strong>Типы кампаний:</strong> поиск, КМС (контекстно-медийная сеть), видео, торговая реклама.'},
+  {id:29,cat:'content',q:'Оформление Digital площадок',a:'<strong>Digital площадки</strong> — сайт, соцсети, мессенджеры. <strong>Оформление:</strong> брендбук (логотип, цвета, шрифты), единый TOV, визуальный стиль (шаблоны постов, обложки). <strong>Ключевые элементы:</strong> аватар, шапка профиля (Bio с UTM), хайлайты, pinned-посты. Визуальная идентичность = узнаваемость.'},
+  {id:30,cat:'content',q:'Создание развлекательного медиа контента',a:'<strong>Развлекательный контент:</strong> мемы, челленджи, юмор, закулисье (behind the scenes), эмоциональные истории, трендовые форматы. <strong>Цель:</strong> увеличить вовлечённость, охват, шеры. <strong>Принцип:</strong> 80% полезного/развлекательного + 20% продающего (правило Парето). Reels, TikTok, Stories — главные форматы.'},
+  // 31-40
+  {id:31,cat:'content',q:'Создание информативного медиа контента',a:'<strong>Информативный контент:</strong> статьи, гайды, how-to видео, инфографика, подкасты, вебинары. <strong>Структура:</strong> проблема → решение → доказательство → призыв к действию. <strong>SEO-контент:</strong> ключевые слова, структура H1-H3, внутренние ссылки, LSI-слова. Принцип E-E-A-T (Experience, Expertise, Authoritativeness, Trustworthiness).'},
+  {id:32,cat:'content',q:'Контент-стратегия и планирование контента',a:'<strong>Контент-стратегия</strong> — план создания и распределения контента. <strong>Элементы:</strong> цели, ЦА, темы, форматы, каналы, периодичность, KPI. <strong>Контент-план</strong> — редакционный календарь с темами и датами. <strong>Рубрикатор:</strong> 5-7 постоянных рубрик для системности. Инструменты: Trello, Notion, Google Sheets.'},
+  {id:33,cat:'analytics',q:'Метрики эффективности контент-стратегии в социальных сетях',a:'<strong>Метрики охвата:</strong> impressions, reach. <strong>Вовлечённость:</strong> ER (Engagement Rate) = (лайки+комменты+шеры)/подписчики × 100%. <strong>Конверсия:</strong> CTR из поста → сайт. <strong>Рост:</strong> динамика подписчиков. <strong>Бизнес-метрики:</strong> лиды и продажи из соцсетей. Инструменты: Meta Business Suite, VK Статистика, Telegram Analytics.'},
+  {id:34,cat:'strategy',q:'Маркетинговая стратегия. Создание маркетинговой кампании',a:'<strong>Кампания</strong> — ограниченная по времени рекламная активность. <strong>Этапы создания:</strong> брифинг (цель, ЦА, бюджет, сроки) → идея (большая идея/concept) → каналы → контент → медиаплан → запуск → отчётность. <strong>Форматы кампаний:</strong> охватные, лидогенерационные, retention, re-engagement.'},
+  {id:35,cat:'management',q:'Планирование параллельных процессов',a:'<strong>Параллельные процессы</strong> — одновременное выполнение задач. В маркетинге: запуск нескольких рекламных кампаний, создание контента и его продвижение параллельно, A/B тесты. <strong>Инструменты:</strong> диаграмма Ганта, Kanban-доски (Trello, Notion), Asana, Jira. Параллелизм экономит время и ресурсы.'},
+  {id:36,cat:'management',q:'Диаграмма Ганта',a:'<strong>Диаграмма Ганта</strong> — инструмент планирования проекта в виде горизонтальных полос на временной шкале. <strong>Элементы:</strong> задача, ответственный, дата начала/окончания, зависимости. <strong>Применение в маркетинге:</strong> планирование запусков, контент-план, рекламные кампании. <strong>Инструменты:</strong> GanttProject, TeamGantt, Asana, Excel/Google Sheets.'},
+  {id:37,cat:'management',q:'Инструменты организации рабочего процесса онлайн',a:'<strong>Управление задачами:</strong> Trello, Asana, Jira, Monday.com, Notion. <strong>Коммуникация:</strong> Slack, Telegram, Discord, Zoom. <strong>Документы:</strong> Google Workspace, Notion, Confluence. <strong>Тайм-менеджмент:</strong> Toggl, Clockify. <strong>CRM:</strong> Bitrix24, AmoCRM. Выбор инструментов зависит от размера команды и процессов.'},
+  {id:38,cat:'management',q:'Классификация рисков и выставление приоритетов',a:'<strong>Типы рисков в digital-маркетинге:</strong> технические (падение сайта), репутационные (негативные отзывы), финансовые (слив бюджета), регуляторные (нарушение закона о рекламе). <strong>Матрица рисков:</strong> вероятность × влияние. <strong>Приоритизация:</strong> высокий риск → немедленные меры, средний → мониторинг, низкий → принятие.'},
+  {id:39,cat:'management',q:'Меры по предотвращению рисков',a:'<strong>Превентивные меры:</strong> резервное копирование сайта, мониторинг репутации (Google Alerts, Brand Analytics), диверсификация рекламных каналов, юридическое сопровождение, страхование, многофакторная аутентификация аккаунтов. <strong>Plan B:</strong> антикризисный PR-план, запасной бюджет, альтернативные каналы трафика.'},
+  {id:40,cat:'management',q:'Аутсорс и поиск исполнителей',a:'<strong>Аутсорс</strong> — передача задач внешним специалистам. <strong>Площадки для поиска:</strong> Upwork, Freelancer.com, Kwork, FL.ru, Habr.Freelance, LinkedIn. <strong>Оценка исполнителя:</strong> портфолио, отзывы, тестовое задание, NDA. <strong>Виды аутсорса в маркетинге:</strong> SMM, SEO, дизайн, копирайтинг, разработка, реклама.'},
+  // 41-50 SEM/SEO
+  {id:41,cat:'seo',q:'Основные понятия в SEM',a:'<strong>SEM (Search Engine Marketing)</strong> = SEO + PPC. <strong>Термины:</strong> SERP (страница результатов поиска), Keyword (ключевое слово), CTR (кликабельность), CPC (цена за клик), Quality Score (оценка качества объявления), Ad Rank (позиция объявления), Impression Share (доля показов). Цель SEM — максимальная видимость в поиске.'},
+  {id:42,cat:'seo',q:'Семантическое ядро',a:'<strong>Семантическое ядро (СЯ)</strong> — полный список ключевых слов для SEO/контекстной рекламы сайта. <strong>Этапы сбора:</strong> мозговой штурм → парсинг (Wordstat, Key Collector) → кластеризация (группировка по темам) → очистка (минус-слова). <strong>Инструменты:</strong> Яндекс.Wordstat, Google Keyword Planner, Key Collector, Serpstat.'},
+  {id:43,cat:'seo',q:'Оптимизация текста для SEO',a:'<strong>Правила SEO-текста:</strong> ключевое слово в H1, первом абзаце, URL; 1 ключевое слово на 300-500 слов; LSI-слова (синонимы); структура (подзаголовки H2-H3); читабельность (Flesch-Kincaid); meta title (55-60 символов), meta description (150-160 символов); уникальность от 85%; alt-теги для изображений.'},
+  {id:44,cat:'ads',q:'Виды рекламы и рекламных площадок',a:'<strong>По типу:</strong> медийная (баннеры, видео), контекстная (поиск), таргетированная (соцсети), нативная (в контенте), email, push-уведомления, реклама у блогеров. <strong>Площадки:</strong> Google Ads, Яндекс.Директ, Meta Ads, VK Реклама, TikTok Ads, MyTarget, YouTube Ads. Каждая площадка — своя аудитория и формат.'},
+  {id:45,cat:'ads',q:'Реклама: виды и определения',a:'<strong>ATL (Above The Line)</strong> — массовая реклама (ТВ, радио, наружная). <strong>BTL (Below The Line)</strong> — прямое воздействие (акции, промо, email). <strong>TTL (Through The Line)</strong> — комбинация ATL+BTL. <strong>Digital-реклама:</strong> performance (измеримый результат), brand awareness (узнаваемость), programmatic (автоматизированная закупка).'},
+  {id:46,cat:'ads',q:'Таргетированная реклама',a:'<strong>Таргетированная реклама</strong> — показ объявлений точно выбранной аудитории. <strong>Виды таргетинга:</strong> демографический, интересы, поведенческий, геотаргетинг, ретаргетинг (работа с уже посещавшими), look-alike (похожая аудитория), custom audience (загрузка базы). Платформы: Meta Ads Manager, VK Реклама, TikTok Ads.'},
+  {id:47,cat:'ads',q:'Создание и управление рекламными кампаниями в социальных сетях',a:'<strong>Этапы:</strong> 1) Цель кампании (трафик/лиды/конверсии/охват); 2) Аудитория (таргетинг); 3) Бюджет (дневной/общий); 4) Форматы (Stories, Feed, Reels, каталог); 5) Креативы; 6) Запуск; 7) Оптимизация (отключение неэффективных объявлений). Структура: Кампания → Набор объявлений → Объявление.'},
+  {id:48,cat:'analytics',q:'A/B тестирование',a:'<strong>A/B тест</strong> — сравнение двух вариантов (А = контроль, B = вариант) для выбора лучшего. <strong>Что тестировать:</strong> заголовки, изображения, CTA, цвет кнопки, лендинги, цены, email-темы. <strong>Правила:</strong> менять одну переменную, достаточная выборка, статистическая значимость (p < 0.05). Инструменты: Google Optimize, VWO, Optimizely.'},
+  {id:49,cat:'ads',q:'Контекстная реклама',a:'<strong>Контекстная реклама</strong> — объявления, соответствующие контексту (запросу или содержанию страницы). <strong>Форматы:</strong> поисковые (текстовые объявления в SERP), КМС/РСЯ (баннеры на сайтах-партнёрах), видеореклама (YouTube), торговые (Google Shopping). Аукцион: Ad Rank = Ставка × Quality Score. Оплата: CPC, CPM, CPA.'},
+  {id:50,cat:'ads',q:'Управление рекламными кампаниями в поисковых системах Яндекс и Google',a:'<strong>Google Ads:</strong> RSA (адаптивные), DSA, Pmax, Display. <strong>Яндекс.Директ:</strong> Поиск, РСЯ, Смарт-баннеры. <strong>Общие принципы:</strong> структура аккаунта, минус-слова, расписание, гео, ставки, расширения объявлений. <strong>Автоматизация:</strong> скрипты, стратегии Smart Bidding (Target CPA, ROAS).'},
+  // 51-60 ANALYTICS
+  {id:51,cat:'analytics',q:'Веб-аналитика и отчётность',a:'<strong>Веб-аналитика</strong> — сбор и анализ данных о поведении пользователей на сайте. <strong>Основные показатели:</strong> сессии, пользователи, просмотры страниц, bounce rate, time on site, конверсия, источники трафика. <strong>Инструменты:</strong> Google Analytics 4 (GA4), Яндекс.Метрика, Hotjar, Microsoft Clarity.'},
+  {id:52,cat:'analytics',q:'Google Analytics',a:'<strong>GA4</strong> — актуальная версия Google Analytics (с 2023). <strong>Ключевые отчёты:</strong> пользователи и сессии, источники трафика (каналы), поведение (Engagement), конверсии (Events). <strong>Особенности GA4:</strong> событийная модель данных, BigQuery интеграция, User Journey, Predictive Analytics. Метрики: engaged sessions, engagement rate, вместо bounce rate.'},
+  {id:53,cat:'analytics',q:'Оценка эффективности кампаний',a:'<strong>KPI кампаний:</strong> CTR (кликабельность), CPC (цена клика), CPL (цена лида), CPA (цена действия), ROAS (возврат на рекламные расходы), ROI. <strong>Атрибуция:</strong> Last Click, First Click, Linear, Time Decay, Data-Driven. <strong>Отчётность:</strong> еженедельные/ежемесячные отчёты, дашборды в Looker Studio (Google Data Studio).'},
+  {id:54,cat:'analytics',q:'Эффективность таргетированной рекламы',a:'<strong>Метрики:</strong> Reach (охват), Impressions (показы), CPM (стоимость 1000 показов), CTR, CPC, CPL, ROAS, Frequency (частота). <strong>Оценка аудитории:</strong> retention, повторные покупки, LTV. <strong>Attribution Window:</strong> период между показом и конверсией (обычно 7 дней клик, 1 день просмотр). Оптимизация — ключ к снижению CPL.'},
+  {id:55,cat:'analytics',q:'Расчёт ROI. Расчёт эффективности вложенных инвестиций',a:'<strong>ROI</strong> = (Доход − Затраты) / Затраты × 100%. Пример: вложили 100 000 ₸, получили 300 000 ₸ → ROI = 200%. <strong>ROAS</strong> = Доход от рекламы / Расходы на рекламу. <strong>ROMI</strong> (Return on Marketing Investment) учитывает все маркетинговые расходы. ROI > 100% = прибыльная кампания.'},
+  {id:56,cat:'analytics',q:'Расчёт стоимости действия с объявлением',a:'<strong>CPA (Cost Per Action)</strong> = Бюджет / Количество целевых действий. Пример: 50 000 ₸ / 100 заявок = 500 ₸ за заявку. <strong>CPL (Cost Per Lead)</strong> — стоимость лида. <strong>CPS (Cost Per Sale)</strong> — стоимость продажи. <strong>CPO (Cost Per Order)</strong> — стоимость заказа. Целевой CPA = LTV × допустимый % затрат.'},
+  {id:57,cat:'analytics',q:'Анализ источников трафика',a:'<strong>Каналы в GA4/Метрике:</strong> Organic Search (SEO), Paid Search (контекст), Social (соцсети), Direct (прямые заходы), Referral (с других сайтов), Email, Display. <strong>UTM-метки</strong> — параметры для отслеживания источника: utm_source, utm_medium, utm_campaign. Инструмент: Urchin Tracking Module. Анализ позволяет перераспределить бюджет.'},
+  {id:58,cat:'analytics',q:'Расчёт стоимости действия с объявлением (CPC/CPM)',a:'<strong>CPC (Cost Per Click)</strong> = Бюджет / Количество кликов. <strong>CPM (Cost Per Mille)</strong> = Бюджет / (Показы / 1000). <strong>CTR</strong> = Клики / Показы × 100%. <strong>Взаимосвязь:</strong> CPC = CPM / (CTR × 10). При CPM = 500 ₸ и CTR = 2% → CPC = 500 / (2 × 10) = 25 ₸. Оптимизация CTR снижает CPC.'},
+  {id:59,cat:'ads',q:'Основные принципы закупа рекламы у блогеров',a:'<strong>Инфлюенс-маркетинг:</strong> выбор блогера (ER, качество аудитории, тематика), согласование технического задания, обозначение рекламы (#реклама), срок размещения, отчётность (охват, просмотры, переходы). <strong>CPV</strong> (cost per view). Проверка накруток: HypeAuditor, LiveDune. Нативная интеграция работает лучше прямой рекламы.'},
+  {id:60,cat:'analytics',q:'Основной и сравнительный отчёт о рекламных кампаниях',a:'<strong>Основной отчёт</strong> включает: показатели кампании (показы, клики, CTR, CPC, конверсии, CPA, ROAS), динамику за период, разбивку по каналам/аудиториям/креативам. <strong>Сравнительный отчёт:</strong> период к периоду (месяц к месяцу, год к году), сравнение кампаний между собой. Инструменты: Looker Studio, Power BI.'},
+  // 61-70
+  {id:61,cat:'analytics',q:'Оценка эффективности рекламы в разрезе тематик',a:'<strong>Разбивка по тематикам</strong> — анализ эффективности по категориям товаров/услуг, аудиторным сегментам, типам плейсментов, гео. Позволяет найти «точки роста». <strong>Метрики:</strong> CTR, CPC, CR (Conversion Rate), CPA по каждой тематике. Убыточные тематики → стоп/оптимизация; прибыльные → масштабирование бюджета.'},
+  {id:62,cat:'analytics',q:'Сводный отчёт ключевых показателей эффективности',a:'<strong>KPI-дашборд</strong> собирает все ключевые метрики в одном месте: трафик, лиды, конверсия, CPA, ROI, выручка, LTV. <strong>Структура:</strong> цель → факт → отклонение → причины → рекомендации. Инструменты: Looker Studio (Google Data Studio), Power BI, Tableau, Яндекс DataLens. Обновление: ежедневно/еженедельно/ежемесячно.'},
+  {id:63,cat:'analytics',q:'Ежедневный отчёт закупщика',a:'<strong>Ежедневный отчёт медиабайера:</strong> потраченный бюджет (план/факт), показы, клики, CTR, CPC, лиды, CPL по каждому каналу/кампании. <strong>Цель:</strong> оперативно выявить проблемы (слив бюджета, падение CTR, рост CPC). <strong>Формат:</strong> таблица + комментарии. Отслеживается: дневной лимит, темп расхода, аномалии.'},
+  {id:64,cat:'analytics',q:'Оценка соотношения охватов в блоге с контентом',a:'<strong>Метрики блога/соцсетей:</strong> Organic Reach / Paid Reach, ER (Engagement Rate), CPV (цена просмотра), ER on Reach = взаимодействия / охват × 100%. <strong>Оценка контента:</strong> вирусность (Virality Rate = шеры / охват), сохранения — показатель ценности. Оптимальный ER для Instagram: 1-3% для крупных аккаунтов, 5-10% для небольших.'},
+  {id:65,cat:'ads',q:'Рекламная кампания в Telegram',a:'<strong>Форматы рекламы в Telegram:</strong> посты в каналах (нативная реклама, закупка у администраторов), Telegram Ads (официальная платформа, минимальный бюджет €2), чат-боты, промо в тематических чатах. <strong>Метрики:</strong> просмотры, переходы (UTM), подписки, CR. Telegram растёт быстро, аудитория лояльная и платёжеспособная.'},
+  {id:66,cat:'ads',q:'Реклама на радио и TV',a:'<strong>ТВ-реклама:</strong> высокий охват, массовая аудитория, дорого. Форматы: ролики (15/30 сек), спонсорство, product placement. <strong>Радио:</strong> локальный охват, доступная цена, аудио-ролики. <strong>Digital-интеграция:</strong> телевизионная реклама + ретаргетинг онлайн (Second Screen). <strong>OLV (Online Video)</strong> — альтернатива ТВ с точным таргетингом.'},
+  {id:67,cat:'analytics',q:'Амортизация в Digital маркетинге',a:'<strong>Амортизация</strong> в digital — постепенное снижение эффективности рекламы со временем (Ad Fatigue). Аудитория «выгорает» от повторного показа одних и тех же объявлений. <strong>Признаки:</strong> рост CPM, снижение CTR, рост frequency. <strong>Решение:</strong> обновление креативов, ротация объявлений, расширение аудиторий, пауза и перезапуск кампании.'},
+  {id:68,cat:'analytics',q:'Интерпретация данных и метрик',a:'<strong>Принципы интерпретации:</strong> не путать корреляцию с причинно-следственной связью, учитывать сезонность, сравнивать корректные периоды, учитывать внешние факторы (праздники, новости). <strong>Когортный анализ</strong> — поведение групп пользователей во времени. <strong>Funnel Analysis</strong> — где теряются пользователи. Данные → инсайты → решения.'},
+  {id:69,cat:'analytics',q:'Инструменты для анализа рынка и конкурентов',a:'<strong>SEO-конкуренты:</strong> SEMrush, Ahrefs, Serpstat. <strong>Социальные сети:</strong> SimilarWeb, Brand Analytics. <strong>Рекламная библиотека:</strong> Meta Ad Library, Яндекс.Радар. <strong>Цены:</strong> парсеры (ScrapingBee, Octoparse). <strong>Отзывы:</strong> IRecommend, Otzovik. <strong>SWOT/конкурентная матрица</strong> — структурный анализ конкурентов.'},
+  {id:70,cat:'strategy',q:'Воронка продаж',a:'<strong>Воронка продаж (Sales Funnel)</strong> — путь клиента от знакомства с брендом до покупки и повторных покупок. <strong>Классическая модель AIDA:</strong> Awareness (осведомлённость) → Interest (интерес) → Desire (желание) → Action (действие). <strong>В digital:</strong> трафик → лиды → квалификация → сделка → удержание → реферал. CRM автоматизирует движение по воронке.'},
+  // 71-80
+  {id:71,cat:'fundamentals',q:'Основные концепции и важность цифрового маркетинга',a:'<strong>Digital-маркетинг</strong> — совокупность онлайн-методов продвижения. <strong>Преимущества:</strong> точный таргетинг, измеримость, интерактивность, глобальный охват, гибкость бюджета, персонализация. <strong>Основные концепции:</strong> Customer Journey, омниканальность, data-driven marketing, performance marketing, content marketing, inbound marketing.'},
+  {id:72,cat:'analytics',q:'Яндекс.Метрика',a:'<strong>Яндекс.Метрика</strong> — бесплатный инструмент веб-аналитики от Яндекса. <strong>Возможности:</strong> анализ трафика, Вебвизор (запись сессий), карты кликов и скроллинга, цели и конверсии, сегментация аудитории. <strong>Отличие от GA4:</strong> лучше работает с Яндекс.Директом, хранит данные в России, имеет Вебвизор. Используется для рынков РФ/СНГ.'},
+  {id:73,cat:'management',q:'Требования для создания интернет-магазинов и сервисы для Digital-коммерции',a:'<strong>Технические требования:</strong> хостинг, SSL-сертификат, домен, CMS. <strong>Платформы:</strong> Shopify, WooCommerce (WordPress), OpenCart, 1С-Битрикс, Tilda. <strong>Обязательные элементы:</strong> каталог, корзина, оплата (эквайринг), доставка, личный кабинет, фильтры, отзывы, мобильная версия. Законодательство: оферта, политика конфиденциальности.'},
+  {id:74,cat:'analytics',q:'Методы оценки результатов маркетинговых кампаний',a:'<strong>Методы:</strong> сравнение план/факт по KPI, когортный анализ, attribution modelling, customer lifetime value (CLV), маркетинговый аудит. <strong>Принцип:</strong> всегда оценивать в сравнении — с прошлым периодом, с бенчмарком индустрии, с поставленными целями. Регулярный review позволяет масштабировать успешное и отказываться от неэффективного.'},
+  {id:75,cat:'analytics',q:'Методы и инструменты отслеживания источников трафика',a:'<strong>UTM-метки</strong> — стандарт маркировки ссылок (utm_source, utm_medium, utm_campaign, utm_content, utm_term). <strong>Инструменты:</strong> Google Analytics, Яндекс.Метрика, Roistat, Comagic (колл-трекинг). <strong>Пиксели:</strong> Facebook Pixel, VK Pixel, TikTok Pixel — отслеживают действия на сайте. <strong>Post-click vs post-view</strong> атрибуция.'},
+  {id:76,cat:'analytics',q:'Метрики эффективности рекламы',a:'<strong>Воронка метрик:</strong> Impressions → CPM → Clicks → CTR → CPC → Conversions → CVR (Conversion Rate) → CPA → ROAS → ROI. <strong>Дополнительные:</strong> Frequency (частота показа), Reach, VTR (View Through Rate для видео), CPVC (стоимость просмотра до конца). Выбор метрики зависит от цели кампании.'},
+  {id:77,cat:'analytics',q:'Оценка эффективности рекламной кампании',a:'<strong>Комплексная оценка:</strong> достижение KPI (цели), эффективность бюджета (ROAS/ROI), качество лидов (конверсия лидов в продажи), влияние на бренд (awareness). <strong>Постанализ:</strong> что сработало → масштабировать; что не сработало → причины → исправить или отключить. Главный вопрос: «Достигнута ли бизнес-цель?»'},
+  {id:78,cat:'ai',q:'Влияние новых технологий на Digital-маркетинг',a:'<strong>Технологии-драйверы:</strong> Big Data и предиктивная аналитика, AR/VR (дополненная/виртуальная реальность), голосовой поиск (Alexa, Siri), IoT (интернет вещей), блокчейн (прозрачная реклама), 5G (быстрые видео). Всё больший акцент на персонализацию, автоматизацию и персонализированный пользовательский опыт (CX).'},
+  {id:79,cat:'ai',q:'Влияние ИИ на Digital-маркетинг',a:'<strong>ИИ в маркетинге:</strong> генерация контента (ChatGPT, Gemini, Claude), персонализация рекомендаций (Netflix, Amazon), умные ставки в рекламе (Google Smart Bidding), чат-боты и автоматизация поддержки, предиктивная аналитика, динамический прайсинг, сегментация аудиторий ML-алгоритмами. ИИ = усилитель маркетолога.'},
+  {id:80,cat:'fundamentals',q:'Основные концепции цифрового маркетинга',a:'<strong>Inbound marketing</strong> — привлечение клиентов через ценный контент (vs outbound = навязчивая реклама). <strong>Performance marketing</strong> — реклама с оплатой за результат. <strong>Omnichannel</strong> — единый опыт во всех каналах. <strong>Customer-centric</strong> — всё вокруг потребителя. <strong>Programmatic</strong> — автоматизированная закупка рекламы в реальном времени.'},
+],
+  practical: []
+};
+</script>
+<script src="assets/theme.js"></script>
+<script src="assets/exam.js"></script>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
